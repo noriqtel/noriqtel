@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle SBC ACLI Simulator — Offline Reference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <button id="menuBtn">☰</button>
+    <span class="dot"></span>
+    <div>
+      <h1>ORACLE COMMUNICATIONS SBC — ACLI SIMULATOR</h1>
+      <small id="subtitleLine">Loading reference data…</small>
+    </div>
+  </div>
+  <div class="badges">
+    <span>Mode: <b id="modeBadge">login</b></span>
+    <span>Elements: <b id="elCount">–</b></span>
+    <span>Commands: <b id="cmdCount">–</b></span>
+    <span>100% Offline</span>
+    <button id="exportBtn" class="toolbtn" title="Save your lab config as a file on your computer">&#128190; Export Config</button>
+    <button id="importBtn" class="toolbtn" title="Load a previously exported config file">&#128194; Import Config</button>
+    <input type="file" id="importFile" accept=".json" style="display:none;">
+    <button id="resetLabBtn" class="toolbtn toolbtn-danger" title="Clear all saved lab configuration">&#128465; Reset Lab</button>
+    <a href="gui.html" class="toolbtn toolbtn-link">&#128421; Open GUI Console</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="side-tabs">
+      <button class="active" data-tab="tree">Config Tree</button>
+      <button data-tab="commands">Commands</button>
+      <button data-tab="scenarios">Scenarios</button>
+      <button data-tab="search">Search</button>
+    </div>
+    <div class="side-search" id="searchBox" style="display:none;">
+      <input id="searchInput" placeholder="Search commands & elements…" autocomplete="off">
+    </div>
+    <div class="side-list" id="sideList"></div>
+    <div class="side-footer">
+      Click any item to jump the terminal to it (elements) or run it (commands).<br>
+      Data source: <i>ACLI Reference Guide, G49656-04</i> — parsed 100% offline from the uploaded PDF.
+    </div>
+  </aside>
+
+  <main>
+    <div id="screen"></div>
+    <div id="inputline">
+      <span id="promptLabel">login:</span>
+      <input id="cmdInput" autocomplete="off" spellcheck="false" placeholder="">
+      <span class="caret-hint">Tab = complete/list · ? = help · type "guide" for a tour</span>
+    </div>
+  </main>
+</div>
+
+<script src="acli_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
