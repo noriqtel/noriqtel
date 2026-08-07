@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle SBC — Configuration Console (GUI)</title>
+<link rel="stylesheet" href="gui.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <button id="menuBtn">&#9776;</button>
+    <span class="logo-dot"></span>
+    <div class="brand-text">
+      <h1>Session Element Manager — Configuration Console</h1>
+      <small id="deviceLine">Loading…</small>
+    </div>
+  </div>
+  <div class="toolbar">
+    <span class="mode-pill" id="dirtyPill">All changes saved</span>
+    <button id="exportBtn" class="toolbtn" title="Save your lab config as a file on your computer">&#128190; Export Config</button>
+    <button id="importBtn" class="toolbtn" title="Load a previously exported config file">&#128194; Import Config</button>
+    <input type="file" id="importFile" accept=".json" style="display:none;">
+    <button id="resetLabBtn" class="toolbtn toolbtn-danger" title="Clear all saved lab configuration">&#128465; Reset Lab</button>
+    <a href="index.html" class="toolbtn toolbtn-link">&#9000; Open ACLI Console</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav id="navTree" aria-label="Configuration object navigation"></nav>
+
+  <main id="mainPanel">
+    <div id="breadcrumb"></div>
+    <div id="objectList"></div>
+  </main>
+</div>
+
+<div id="dialogOverlay" class="dialog-overlay" style="display:none;">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <div class="dialog-header">
+      <h2 id="dialogTitle">Configure</h2>
+      <button id="dialogClose" class="dialog-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="dialog-tabs">
+      <button class="dialog-tab active" data-tab="config">Configuration</button>
+      <button class="dialog-tab" data-tab="acli">Equivalent ACLI</button>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+    <div class="dialog-footer">
+      <span id="dialogHint" class="dialog-hint"></span>
+      <div>
+        <button id="dialogCancel" class="btn btn-secondary">Cancel</button>
+        <button id="dialogSave" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="acli_data.js"></script>
+<script src="gui.js"></script>
+<script>
+  setTimeout(function(){
+    if (window.__GUI_BOOTED__) return;
+    var refOk = (typeof window.ACLI_DATA !== 'undefined');
+    var guiOk = (typeof window.__GUI_LOADED__ !== 'undefined');
+    document.body.innerHTML =
+      '<div style="max-width:640px;margin:60px auto;padding:24px 28px;' +
+      'background:#22262b;color:#e8ecef;font-family:system-ui,sans-serif;' +
+      'border-radius:10px;line-height:1.6;">' +
+      '<h2 style="color:#e0714a;margin-top:0;">Stuck on loading — here\'s why</h2>' +
+      '<p><code>acli_data.js</code> loaded: <b>' + (refOk ? 'yes' : 'NO') + '</b><br>' +
+      '<code>gui.js</code> loaded: <b>' + (guiOk ? 'yes' : 'NO') + '</b></p>' +
+      '<p>If either say "NO", extract the zip fully first, then open ' +
+      '<code>gui.html</code> from that extracted folder (not from inside the zip viewer).</p>' +
+      '<p>Fallback: serve the folder instead of double-clicking it:</p>' +
+      '<pre style="background:#161a1e;padding:10px 12px;border-radius:6px;overflow-x:auto;">cd path/to/acli-simulator\npython3 -m http.server 8000</pre>' +
+      '<p>then open <code>http://localhost:8000/gui.html</code>.</p>' +
+      '</div>';
+  }, 1500);
+</script>
+</body>
+</html>
